@@ -115,7 +115,6 @@ func (u *User) ToOptions() Options {
 		"homedirectory":   u.HomeDir,
 		"loginshell":      u.Shell,
 		"displayname":     u.DisplayName,
-		"ipasshpubkey":    u.FormatSSHAuthorizedKeys(),
 		"telephonenumber": u.TelephoneNumber,
 		"mobile":          u.Mobile,
 		"userclass":       u.Category,
@@ -161,6 +160,10 @@ func (u *User) ToOptions() Options {
 		if ok && len(vasS) == 0 {
 			delete(options, key)
 		}
+	}
+
+	if keys := u.FormatSSHAuthorizedKeys(); len(keys) > 0 {
+		options["ipasshpubkey"] = keys
 	}
 
 	if u.SetAttr != "" {
